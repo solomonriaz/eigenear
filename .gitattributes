@@ -1,0 +1,5 @@
+docs/model.json linguist-generated=true
+docs/solver.json linguist-generated=true
+results/benchmark.json linguist-generated=true
+results/supervised.json linguist-generated=true
+results/convergence.svg linguist-generated=true

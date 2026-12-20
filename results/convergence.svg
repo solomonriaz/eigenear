@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342">
+<title>Mean pitch error by eigensolve budget on the held-out test set</title>
+<rect width="880" height="342" rx="16" fill="#151518"/>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#c0bfc9">
+<text x="32" y="36" fill="#f6f4f0" font-size="18" font-weight="600">Mean pitch error in cents</text>
+<text x="848" y="36" text-anchor="end">1,024 drums  ·  Log scale  ·  Lower is better</text>
+<path d="M86 86.37125054200234H654" stroke="#38383e"/>
+<text x="68" y="91.37125054200234" text-anchor="end">2</text>
+<path d="M86 124.0H654" stroke="#38383e"/>
+<text x="68" y="129.0" text-anchor="end">1</text>
+<path d="M86 161.62874945799766H654" stroke="#38383e"/>
+<text x="68" y="166.62874945799766" text-anchor="end">0.5</text>
+<path d="M86 211.37125054200234H654" stroke="#38383e"/>
+<text x="68" y="216.37125054200234" text-anchor="end">0.2</text>
+<path d="M86 249.0H654" stroke="#38383e"/>
+<text x="68" y="254.0" text-anchor="end">0.1</text>
+<path d="M86 286.6287494579976H654" stroke="#38383e"/>
+<text x="68" y="291.6287494579976" text-anchor="end">0.05</text>
+<text x="86" y="306" text-anchor="middle">3</text>
+<text x="228" y="306" text-anchor="middle">6</text>
+<text x="370" y="306" text-anchor="middle">9</text>
+<text x="512" y="306" text-anchor="middle">12</text>
+<text x="654" y="306" text-anchor="middle">15</text>
+<polyline points="86,145.366 228,172.263 370,203.212 512,224.330 654,240.367" fill="none" stroke="#b5aaff" stroke-width="3"/>
+<circle cx="86" cy="145.366" r="5" stroke="#151518" stroke-width="2" fill="#b5aaff"/>
+<circle cx="228" cy="172.263" r="5" stroke="#151518" stroke-width="2" fill="#b5aaff"/>
+<circle cx="370" cy="203.212" r="5" stroke="#151518" stroke-width="2" fill="#b5aaff"/>
+<circle cx="512" cy="224.330" r="5" stroke="#151518" stroke-width="2" fill="#b5aaff"/>
+<circle cx="654" cy="240.367" r="5" stroke="#151518" stroke-width="2" fill="#b5aaff"/>
+<text x="674" y="229.36691835219813" fill="#b5aaff" font-size="16" font-weight="600">Eigenear</text>
+<text x="674" y="250.36691835219813" fill="#b5aaff">0.117 cents</text>
+<polyline points="86,79.599 228,144.561 370,195.456 512,232.319 654,261.870" fill="none" stroke="#ff996b" stroke-width="3"/>
+<circle cx="86" cy="79.599" r="5" stroke="#151518" stroke-width="2" fill="#ff996b"/>
+<circle cx="228" cy="144.561" r="5" stroke="#151518" stroke-width="2" fill="#ff996b"/>
+<circle cx="370" cy="195.456" r="5" stroke="#151518" stroke-width="2" fill="#ff996b"/>
+<circle cx="512" cy="232.319" r="5" stroke="#151518" stroke-width="2" fill="#ff996b"/>
+<circle cx="654" cy="261.870" r="5" stroke="#151518" stroke-width="2" fill="#ff996b"/>
+<text x="674" y="282.86966737025176" fill="#ff996b" font-size="16" font-weight="600">Nearest neighbor</text>
+<text x="674" y="303.86966737025176" fill="#ff996b">0.079 cents</text>
+<text x="370" y="326" text-anchor="middle">Eigensolves per target</text>
+</g></svg>

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eigenear"
+version = "1.0.0"
+description = "Neural inverse design of simulated drumheads from eight resonant frequencies"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=2.0,<3", "scipy>=1.13,<2"]
+
+[project.optional-dependencies]
+train = ["torch>=2.4,<3"]
+test = ["pytest>=8", "ruff>=0.9"]
+
+[project.urls]
+Repository = "https://github.com/solomonriaz/eigenear"
+Demo = "https://solomonriaz.github.io/eigenear/"
+
+[tool.setuptools]
+packages = ["eigenear"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

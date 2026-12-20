@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101012" />
+    <meta
+      name="description"
+      content="Play two simulated drums. A neural network designs the second using only the first drum’s eight resonant frequencies. Runs locally in your browser."
+    />
+    <title>Eigenear · Neural drum design</title>
+    <link rel="icon" href="./mark.svg" />
+    <link
+      rel="preload"
+      href="./assets/sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="shuffle" viewBox="0 0 24 24">
+        <path
+          d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2.2 0 3.8-1.7 5-3.5m4-5C15.2 7.7 16.5 6 18 6h3m-3-3 3 3-3 3"
+        />
+      </symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path
+          d="M6 4.6a1.2 1.2 0 0 1 1.8-1l13 7.4a1.2 1.2 0 0 1 0 2l-13 7.4a1.2 1.2 0 0 1-1.8-1z"
+          stroke="none"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="wordmark">
+          <img src="./mark.svg" alt="" width="35" height="35" />Eigenear
+        </div>
+        <nav>
+          <button id="about">How it works</button>
+          <a
+            href="https://github.com/solomonriaz/eigenear"
+            target="_blank"
+            rel="noopener"
+            >GitHub <svg><use href="#out" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Can you hear the <em>shape</em> of a drum?</h1>
+          <p>
+            A neural network designs a second drum from just eight frequencies
+            of the first.
+          </p>
+        </div>
+        <button class="primary" id="generate" disabled>
+          <svg><use href="#shuffle" /></svg>New drum
+        </button>
+      </div>
+      <noscript
+        >Enable JavaScript to run the solver and play the drums.</noscript
+      >
+      <div id="status" role="status">Loading the model…</div>
+      <section id="lab" aria-label="Compare drums" aria-busy="true">
+        <div class="duo">
+          <article class="source">
+            <div class="label">
+              <span class="tag">A</span>
+              <h2>Source drum</h2>
+            </div>
+            <button
+              class="plot"
+              aria-label="Strike the source drum"
+              data-strike="0"
+            >
+              <canvas id="left"></canvas>
+            </button>
+            <button class="play" data-strike="0">
+              <svg><use href="#triangle" /></svg>Play source<kbd>A</kbd>
+            </button>
+          </article>
+          <article class="match">
+            <div class="label">
+              <span class="tag">B</span>
+              <h2>Neural match</h2>
+              <div
+                id="candidates"
+                title="Alternative shapes, ranked by refined error"
+                role="group"
+                aria-label="Choose a neural design"
+              >
+                <button
+                  aria-pressed="true"
+                  aria-label="Design 1, lowest refined error"
+                >
+                  1
+                </button>
+                <button aria-pressed="false" aria-label="Design 2">2</button>
+                <button aria-pressed="false" aria-label="Design 3">3</button>
+              </div>
+            </div>
+            <button
+              class="plot"
+              aria-label="Strike the neural match"
+              data-strike="1"
+            >
+              <canvas id="right"></canvas>
+            </button>
+            <button class="play" data-strike="1">
+              <svg><use href="#triangle" /></svg>Play match<kbd>B</kbd>
+            </button>
+          </article>
+          <div class="operator" aria-hidden="true">≈</div>
+        </div>
+        <div class="deck">
+          <div class="modes">
+            <div class="caption" id="mode-label">Vibration mode</div>
+            <div id="modes" role="group" aria-labelledby="mode-label"></div>
+          </div>
+          <div class="metrics">
+            <div>
+              <div class="caption">Mode frequency</div>
+              <div class="reading">
+                <span class="warm" id="freqA"></span
+                ><span class="divider">/</span
+                ><span class="cool" id="freqB"></span> <small>Hz</small>
+              </div>
+            </div>
+            <div>
+              <div class="caption">
+                Pitch error
+                <button id="explain" aria-label="About pitch error">?</button>
+              </div>
+              <div class="reading" aria-live="polite" aria-atomic="true">
+                <span id="error"></span> <small>cents</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="after">
+        <button id="compare" disabled>
+          <svg><use href="#sound" /></svg>Play A then B
+        </button>
+        <button id="refine" role="switch" aria-checked="true" disabled>
+          Physics refinement<span class="track"></span>
+        </button>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span
+        >Eigenear <span class="dot">/</span>
+        <a href="https://github.com/solomonriaz">Solomon</a></span
+      >
+      <a
+        href="https://github.com/solomonriaz/eigenear#results"
+        target="_blank"
+        rel="noopener"
+        >Benchmark <svg><use href="#out" /></svg
+      ></a>
+    </footer>
+    <dialog id="info" aria-labelledby="info-title">
+      <button id="close" aria-label="Close">
+        <svg><use href="#cross" /></svg>
+      </button>
+      <h2 id="info-title">How it works</h2>
+      <h3>One drum, eight frequencies</h3>
+      <p>
+        A fixed-edge membrane vibrates in patterns called modes. Each wireframe
+        shows one mode with its height exaggerated. The first mode is tuned to
+        196 Hz on both drums.
+      </p>
+      <h3>Three possible answers</h3>
+      <p>
+        A network trained on 50,000 simulated drums gets just seven pitch
+        intervals. It proposes three outlines. A physics solver refines each
+        four times, then ranks them by error. Switch between 1, 2 and 3 to
+        compare them. Turn off physics refinement to see each design before the
+        solver’s updates. The ranking stays fixed.
+      </p>
+      <h3>What counts as a match?</h3>
+      <p>
+        Pitch error is the root mean square difference across the seven
+        intervals. A semitone is 100 cents. A small error in this simulation
+        does not identify the original shape or guarantee an exact match on a
+        real drum.
+      </p>
+      <p>
+        Playback mixes all eight tones with the same amplitude and decay
+        settings for A and B. The visual pulse is slowed down for visibility.
+        Everything runs in this browser.
+      </p>
+      <a
+        href="https://github.com/solomonriaz/eigenear#method"
+        target="_blank"
+        rel="noopener"
+        >Read the method <svg><use href="#out" /></svg
+      ></a>
+    </dialog>
+  </body>
+</html>
